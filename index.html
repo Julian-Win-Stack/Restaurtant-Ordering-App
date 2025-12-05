@@ -1,0 +1,64 @@
+<html>
+    <head>
+       <link rel="stylesheet" href="index.css">
+       <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Smythe&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Smythe&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <header>
+            <div class="header-text">
+                <h1>Jimmy's Diner</h1>
+                <h2>The best burgers and pizzas in town.</h2>
+            </div>
+        </header>
+            
+        <section id="menu">
+            <h2 class="discount-text">Today's deal!! $5 discount for every 2 pizzas!</h2>
+        </section>
+        
+        <section id="order-details">
+              <!--the order detail section  -->
+        </section>
+
+        <div id="card-detail-div" >
+            <form id="card-detail-form">
+
+                <h2>Enter Card Details</h2>
+                <input name="name"
+                id="name"
+                placeholder="Enter your name"
+                class="input"
+                required
+                minlength="2"
+                pattern="^[A-Za-z\s]+$"
+                title="Name must contain only letters and spaces.">
+
+                <input name="card-number"
+                id="card-number"
+                placeholder="Enter card number"
+                class="input"
+                required
+                pattern="^[0-9]{16}$">
+
+                <input name="card-cvv"
+                id="card-cvv"
+                placeholder="Enter CVV"
+                class="input"
+                required
+                pattern="^[0-9]{3}$"
+                title="CVV must be exactly 3 digits.">
+
+                <button class="order-btn" type="submit">Pay</button>
+            </form>
+        </div>
+        <div id="thank-you-replace">
+            <!-- thank you note -->
+        </div>
+	<script src="index.js" type="module"></script>
+    </body>
+</html>
+
