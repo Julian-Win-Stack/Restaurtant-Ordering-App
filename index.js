@@ -8,8 +8,9 @@ let cardDetailForm = document.getElementById('card-detail-form')
 const overLay = document.getElementById('overlay')
 const starsPopup = document.getElementById('stars-popup')
 const starI = document.querySelectorAll('.star')
-
+let firstTime = true
 const orderArray = []
+let html = ``
 
 let contentString = ``
 menuArray.forEach(object => {
@@ -42,10 +43,12 @@ document.addEventListener('click',(e) => {
             orderArray.push(item)
         }
     })
+
     }
 
     if (removeBtn){
         orderArray.splice(removeBtn,1)
+        
     }
 
     if (orderBtn){
@@ -55,6 +58,7 @@ document.addEventListener('click',(e) => {
     if (closePopup === 'close'){
         overLay.style.display = 'none'
         starsPopup.style.display = 'none'
+        
     }
     if (star){
         for (let i = 0; i <= Number(star); i++){
@@ -64,6 +68,7 @@ document.addEventListener('click',(e) => {
             starsPopup.style.display = 'none'
             overLay.style.display = 'none'
         }, 500);
+      
     }
     
     render()
@@ -72,7 +77,7 @@ document.addEventListener('click',(e) => {
 
 function render(){
 
-    let html = `<h2 class="food-text order-head">Your Order</h2>`
+    html = `<h2 class="food-text order-head">Your Order</h2>`
 
     orderArray.forEach((item,index) => {
         html += `<div class="each-order">
@@ -93,7 +98,9 @@ function render(){
     const discountTotal = discount * 5
     const totalPrice = subtotalPrice - discountTotal
     
-    if (discount >= 1){
+
+    if (firstTime){
+            if (discount >= 1){
         for(let i = 0; i < discount ; i++){
             html += `<div class="each-order">
                     <div class="food-and-remove">
@@ -105,7 +112,7 @@ function render(){
                 </div>`
         }
 
-        thankYouReplace.innerHTML = ` 
+        html += ` 
             <div class="food-and-remove total-price">
                 <h2 class="food-text discount">Total discount:</h2>
                 <p class="each-item-total price-text discount">($${discountTotal})</p>
@@ -119,7 +126,7 @@ function render(){
             orderDetails.innerHTML = html
 
     } else {
-    thankYouReplace.innerHTML = `<div class="food-and-remove total-price">
+    html += `<div class="food-and-remove total-price">
                 <h2 class="food-text">Total price:</h2>
                 <p class="each-item-total price-text">$${totalPrice}</p>
             </div>
@@ -128,6 +135,11 @@ function render(){
             orderDetails.innerHTML = html
 
     }
+    
+    } else{
+        thankYou()
+    }
+
 
 
 }
@@ -139,19 +151,26 @@ cardDetailForm.addEventListener('submit',(e)=>{
         cardDetailForm.reportValidity()
         
     } else {
-        const name = document.getElementById('name').value
-                thankYouReplace.innerHTML = `<div id="thanks">
-                <p>Thanks,${name}! Your order is on its way!</p>
-            </div>`
-
+        
+            thankYou()
             cardDetailDiv.style.display = 'none'
 
         setTimeout(() => {
             starsPopup.style.display = 'flex'
             overLay.style.display = 'block'
-        }, 1000);
+        }, 1500);
     }
+    firstTime = false
 })
+
+function thankYou(){
+    const name = document.getElementById('name').value
+                html = `<div id="thanks">
+                <p>Thanks,${name}! Your order is on its way!</p>
+            </div>`
+
+    orderDetails.innerHTML = html
+}
 
 
 
