@@ -24,8 +24,8 @@
               <!--the order detail section  -->
         </section>
 
-        <div id="card-detail-div" >
-            <form id="card-detail-form">
+        <div id="card-detail-div" class="card-detail-d">
+            <form id="card-detail-form" class="card-detail-f">
 
                 <h2>Enter Card Details</h2>
                 <input name="name"
@@ -57,6 +57,21 @@
         </div>
         <div id="thank-you-replace">
             <!-- thank you note -->
+        </div>
+        <div id="overlay" data-btn='close'>
+            <div id="stars-popup">
+                <div class="stars-popup-2">
+                    <h2>We care about your experience. Rate your experience!</h2>
+                    <div class="stars">
+                        <button class="star" data-star = 0>☆</button>
+                        <button class="star" data-star = 1>☆</button>
+                        <button class="star" data-star = 2>☆</button>
+                        <button class="star" data-star = 3>☆</button>
+                        <button class="star" data-star = 4>☆</button>
+                    </div>
+                </div>
+                <button class="no-thanks" data-btn='close'>No thanks</button>
+            </div>
         </div>
 	<script src="index.js" type="module"></script>
     </body>

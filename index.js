@@ -5,12 +5,16 @@ let orderDetails = document.getElementById('order-details')
 let cardDetailDiv = document.getElementById('card-detail-div')
 let thankYouReplace = document.getElementById('thank-you-replace')
 let cardDetailForm = document.getElementById('card-detail-form')
+const overLay = document.getElementById('overlay')
+const starsPopup = document.getElementById('stars-popup')
+const starI = document.querySelectorAll('.star')
+
 const orderArray = []
 
 let contentString = ``
 menuArray.forEach(object => {
-    contentString += `<div id="menu-cover">  
-                    <div id="menu-section">
+    contentString += `<div class="menu-cover">  
+                    <div class="menu-section">
                     <div class="menu-icon">${object.emoji}</div>
                     <div class="menu-text">
                         <h3 class='food-text'>${object.name}</h3>
@@ -30,8 +34,8 @@ document.addEventListener('click',(e) => {
     const action = e.target.dataset.action
     const removeBtn = e.target.dataset.removeBtn
     const orderBtn = e.target.dataset.order 
-
-
+    const closePopup = e.target.dataset.btn 
+    const star = e.target.dataset.star 
     if (action){
         menuArray.forEach((item)=> {
         if (action === item.name){
@@ -47,6 +51,20 @@ document.addEventListener('click',(e) => {
     if (orderBtn){
         cardDetailDiv.style.display = 'block'
     }
+
+    if (closePopup === 'close'){
+        overLay.style.display = 'none'
+        starsPopup.style.display = 'none'
+    }
+    if (star){
+        for (let i = 0; i <= Number(star); i++){
+            starI[i].style.color = '#FFD700'
+        }
+         setTimeout(() => {
+            starsPopup.style.display = 'none'
+            overLay.style.display = 'none'
+        }, 500);
+    }
     
     render()
 
@@ -57,7 +75,7 @@ function render(){
     let html = `<h2 class="food-text order-head">Your Order</h2>`
 
     orderArray.forEach((item,index) => {
-        html += `<div id="each-order">
+        html += `<div class="each-order">
                     <div class="food-and-remove">
                         <h3 class="food-text" >${item.name}</h3>
                         <button class="remove-btn" data-remove-btn =${index}>remove</button>
@@ -67,10 +85,40 @@ function render(){
                     </div>
                 </div>`
     })
-    const totalPrice = orderArray.reduce((total,first) => {
+    const subtotalPrice = orderArray.reduce((total,first) => {
         return total + first.price
     },0)
 
+    const discount = Math.floor((orderArray.filter((pizza)=> pizza.name === 'Pizza').length) / 2)
+    const discountTotal = discount * 5
+    const totalPrice = subtotalPrice - discountTotal
+    
+    if (discount >= 1){
+        for(let i = 0; i < discount ; i++){
+            html += `<div class="each-order">
+                    <div class="food-and-remove">
+                        <h3 class="food-text discount" > $5 discount for every 2 pizzas</h3>
+                    </div>
+                    <div class="each-item-total">
+                        <p class="food-text discount">($5)</p>
+                    </div>
+                </div>`
+        }
+
+        thankYouReplace.innerHTML = ` 
+            <div class="food-and-remove total-price">
+                <h2 class="food-text discount">Total discount:</h2>
+                <p class="each-item-total price-text discount">($${discountTotal})</p>
+            </div>
+            <div class="food-and-remove ">
+                <h2 class="food-text">Total price:</h2>
+                <p class="each-item-total price-text">$${totalPrice}</p>
+            </div>
+            <button class="order-btn" data-order = 'order'>Complete Order</button>`
+
+            orderDetails.innerHTML = html
+
+    } else {
     thankYouReplace.innerHTML = `<div class="food-and-remove total-price">
                 <h2 class="food-text">Total price:</h2>
                 <p class="each-item-total price-text">$${totalPrice}</p>
@@ -78,6 +126,10 @@ function render(){
             <button class="order-btn" data-order = 'order'>Complete Order</button>`
 
             orderDetails.innerHTML = html
+
+    }
+
+
 }
 
 cardDetailForm.addEventListener('submit',(e)=>{
@@ -93,9 +145,15 @@ cardDetailForm.addEventListener('submit',(e)=>{
             </div>`
 
             cardDetailDiv.style.display = 'none'
-    }
 
+        setTimeout(() => {
+            starsPopup.style.display = 'flex'
+            overLay.style.display = 'block'
+        }, 1000);
+    }
 })
+
+
 
 
 
